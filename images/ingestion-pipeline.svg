@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="300" viewBox="0 0 1120 300" role="img" aria-labelledby="title desc">
+  <title id="title">Writer ingestion pipeline</title>
+  <desc id="desc">**Stale on landing inserts.** Since the batching change (#494, part 2), a landing worker gathers queued log, trace, profiles or metrics pushes into one insert under one token for up to `PULSUS_LANDING_BATCH_MS`, within the row, byte and 100-date caps and the oldest push's budget, and every push of a batch shares its outcome. Passages below that say one push is one insert, that nothing waits for a flush trigger, or that a deduplication window counts pushes, are out of date. Current behaviour: `docs/api.md` §1.0 and `crates/pulsus-write/src/writer/landing.rs`. Requests are decompressed, parsed and normalized. A logs or metrics push then becomes one charged block, admitted or refused whole, and inserted into its landing table as one block; traces still appends to per-table columnar buffers flushed by size or age.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #2563eb; stroke-width: 1.6; }
+      .box2 { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.6; }
+      .box3 { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.6; }
+      .title { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .label { font: 600 14px Arial, sans-serif; fill: #0f172a; }
+      .small { font: 12px Arial, sans-serif; fill: #334155; }
+      .arrow { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="300"/>
+  <text class="small" x="40" y="20">**Stale on landing inserts.** Since the batching change (#494, part 2), a landing worker gathers queued log, trace, profiles or metrics pushes into one insert under one token for up to `PULSUS_LANDING_BATCH_MS`, within the row, byte and 100-date caps and the oldest push's budget, and every push of a batch shares its outcome. Passages below that say one push is one insert, that nothing waits for a flush trigger, or that a deduplication window counts pushes, are out of date. Current behaviour: `docs/api.md` §1.0 and `crates/pulsus-write/src/writer/landing.rs`.</text>
+  <text class="title" x="40" y="42">Writer ingestion pipeline</text>
+
+  <rect class="box" x="40" y="82" width="130" height="86" rx="8"/>
+  <text class="label" x="64" y="112">HTTP</text>
+  <text class="small" x="64" y="136">request</text>
+
+  <rect class="box" x="210" y="82" width="140" height="86" rx="8"/>
+  <text class="label" x="236" y="112">decompress</text>
+  <text class="small" x="232" y="136">gzip, snappy, zstd</text>
+
+  <rect class="box" x="390" y="82" width="150" height="86" rx="8"/>
+  <text class="label" x="420" y="112">parse</text>
+  <text class="small" x="414" y="136">route + content type</text>
+
+  <rect class="box2" x="580" y="82" width="150" height="86" rx="8"/>
+  <text class="label" x="606" y="112">normalize</text>
+  <text class="small" x="602" y="136">labels, fingerprints, rows</text>
+
+  <rect class="box2" x="770" y="82" width="150" height="86" rx="8"/>
+  <text class="label" x="796" y="112">block</text>
+  <text class="small" x="785" y="136">one push, one block</text>
+
+  <rect class="box3" x="960" y="82" width="130" height="86" rx="8"/>
+  <text class="label" x="992" y="112">insert</text>
+  <text class="small" x="976" y="136">landing table</text>
+
+  <path class="arrow" d="M 170 125 H 208"/>
+  <path class="arrow" d="M 350 125 H 388"/>
+  <path class="arrow" d="M 540 125 H 578"/>
+  <path class="arrow" d="M 730 125 H 768"/>
+  <path class="arrow" d="M 920 125 H 958"/>
+
+  <rect class="box3" x="700" y="206" width="290" height="54" rx="8"/>
+  <text class="label" x="722" y="228">charge, then admit or refuse</text>
+  <text class="small" x="718" y="248">PULSUS_BATCH_BYTES per push; queue bytes</text>
+  <path class="arrow" d="M 845 204 V 170"/>
+
+  <rect class="box3" x="390" y="206" width="270" height="54" rx="8"/>
+  <text class="label" x="412" y="228">traces only</text>
+  <text class="small" x="408" y="248">per-table buffer, flushed by size or age</text>
+</svg>
